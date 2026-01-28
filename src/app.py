@@ -24,6 +24,43 @@ activities = {
     "Chess Club": {
         "description": "Learn strategies and compete in chess tournaments",
         "schedule": "Fridays, 3:30 PM - 5:00 PM",
+        "Mondays and Wednesdays, 4:00 PM - 5:30 PM",
+            },
+            "Basketball": {
+                "description": "Team sport focusing on basketball skills and drills",
+                "schedule": "Tuesdays and Thursdays, 4:00 PM - 5:30 PM",
+                "max_participants": 15,
+                "participants": ["james@mergington.edu"]
+            },
+            "Tennis": {
+                "description": "Learn tennis techniques and compete in matches",
+                "schedule": "Saturdays, 9:00 AM - 11:00 AM",
+                "max_participants": 8,
+                "participants": ["alex@mergington.edu"]
+            },
+            "Drama Club": {
+                "description": "Perform in plays and musicals throughout the year",
+                "schedule": "Mondays and Wednesdays, 5:00 PM - 6:30 PM",
+                "max_participants": 25,
+                "participants": ["lucas@mergington.edu", "ava@mergington.edu"]
+            },
+            "Art Studio": {
+                "description": "Explore painting, sculpture, and other visual arts",
+                "schedule": "Tuesdays and Thursdays, 5:00 PM - 6:30 PM",
+                "max_participants": 18,
+                "participants": ["mia@mergington.edu"]
+            },
+            "Debate Team": {
+                "description": "Compete in debates and develop public speaking skills",
+                "schedule": "Wednesdays and Fridays, 4:00 PM - 5:30 PM",
+                "max_participants": 10,
+                "participants": ["noah@mergington.edu", "grace@mergington.edu"]
+            },
+            "Robotics Club": {
+                "description": "Build and program robots for competitions",
+                "schedule": "Saturdays, 1:00 PM - 3:00 PM",
+                "max_participants": 12,
+                "participants": ["ethan@mergington.edu"]
         "max_participants": 12,
         "participants": ["michael@mergington.edu", "daniel@mergington.edu"]
     },
@@ -63,5 +100,9 @@ def signup_for_activity(activity_name: str, email: str):
     activity = activities[activity_name]
 
     # Add student
+    # Validate student is not already signed up 
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student already signed up for this activity")
+    
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
